@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-විද්‍යාලය | සාමාන්‍ය පෙළ අධ්‍යාපන ද්වාරය</title>
+    <!-- Tailwind CSS Load for Aesthetics -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Global Font and Base Styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #eef2ff; /* Very Light Blue/Purple background */
+            color: #1f2937; /* Dark text color */
+        }
+        
+        /* Custom Gradient for Primary Buttons/Highlights */
+        .btn-primary {
+            background-image: linear-gradient(to right, #4c66f7, #667eff);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(76, 102, 247, 0.5);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76, 102, 247, 0.6);
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+            opacity: 0;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        .btn-primary:active::after {
+            transform: translate(-50%, -50%) scale(1.5);
+            opacity: 1;
+        }
+
+        /* Card Hover Effect */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Hero Section Background Glow */
+        #hero-section {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Mobile navigation fix: Hides certain elements only on small screens when we switch views */
+        @media (max-width: 640px) {
+            .mobile-menu-hidden {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header / Navigation Bar -->
+    <header class="bg-white/95 backdrop-blur-sm shadow-md sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <!-- Logo / Site Name -->
+            <a href="#" onclick="showGradeSelection(event)" class="text-3xl font-extrabold text-gray-800 tracking-tight flex items-center hover:text-blue-600 transition duration-300">
+                <svg class="w-8 h-8 text-blue-600 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zm0 13l-8-4v9l8 4 8-4v-9l-8 4zm0-2l-8-4v2l8 4 8-4v-2l-8 4z"></path></svg>
+                <span class="text-blue-600">e-</span>විද්‍යාලය
+            </a>
+
+            <!-- User Options (Register/Guest) -->
+            <nav class="flex items-center space-x-3">
+                <button onclick="showRegistration()" class="btn-primary text-white px-5 py-2 rounded-xl font-semibold text-sm hover:scale-[1.02] shadow-lg">
+                    ලියාපදිංචි වන්න
+                </button>
+                <button onclick="showGuestAccess()" class="bg-gray-100 text-gray-700 px-5 py-2 rounded-xl font-semibold text-sm hover:bg-gray-200 transition duration-200 shadow-md">
+                    Guest
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Hero Section (Welcome Banner) -->
+        <div id="hero-section" class="p-8 md:p-12 mb-10 text-center">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
+                සාමාන්‍ය පෙළ (O/L) විෂය <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">ඉගෙනීම පහසු කරයි</span>
+            </h1>
+            <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
+                Grade 6 සිට 11 දක්වා සියලුම ප්‍රධාන විෂයයන් සඳහා සරල, විධිමත් සහ යාවත්කාලීන කරන ලද පාඩම් මාලා මෙතැනින් සොයා ගන්න.
+            </p>
+            <button onclick="document.getElementById('grade-selection-area-container').scrollIntoView({ behavior: 'smooth' });" class="mt-6 btn-primary text-white px-8 py-3 rounded-full text-lg font-bold shadow-xl hover:shadow-2xl">
+                පාඩම් පටන් ගන්න →
+            </button>
+        </div>
+
+        <!-- Grade Selection Title -->
+        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center" id="main-title">
+            ඔබේ අධ්‍යාපන ශ්‍රේණිය තෝරන්න (Select Your Grade)
+        </h2>
+        
+        <!-- Grade Selection Grid Container -->
+        <div id="grade-selection-area-container">
+            <div id="grade-selection-area" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                
+                <!-- Grade 6-9 Cards (Junior Secondary) -->
+                <div onclick="showSubjectSelection(6, 'Grade 6')" class="grade-card bg-white p-6 text-center rounded-2xl shadow-lg hover:shadow-xl transition duration-300 card-hover border-b-4 border-orange-500">
+                    <p class="text-6xl font-extrabold text-orange-600 mb-2">6</p>
+                    <p class="mt-1 text-lg font-semibold text-gray-700">ශ්‍රේණිය</p>
+                    <p class="text-sm text-gray-500">Junior Level</p>
+                </div>
+                <div onclick="showSubjectSelection(7, 'Grade 7')" class="grade-card bg-white p-6 text-center rounded-2xl shadow-lg hover:shadow-xl transition duration-300 card-hover border-b-4 border-orange-500">
+                    <p class="text-6xl font-extrabold text-orange-600 mb-2">7</p>
+                    <p class="mt-1 text-lg font-semibold text-gray-700">ශ්‍රේණිය</p>
+                    <p class="text-sm text-gray-500">Junior Level</p>
+                </div>
+                <div onclick="showSubjectSelection(8, 'Grade 8')" class="grade-card bg-white p-6 text-center rounded-2xl shadow-lg hover:shadow-xl transition duration-300 card-hover border-b-4 border-orange-500">
+                    <p class="text-6xl font-extrabold text-orange-600 mb-2">8</p>
+                    <p class="mt-1 text-lg font-semibold text-gray-700">ශ්‍රේණිය</p>
+                    <p class="text-sm text-gray-500">Junior Level</p>
+                </div>
+                <div onclick="showSubjectSelection(9, 'Grade 9')" class="grade-card bg-white p-6 text-center rounded-2xl shadow-lg hover:shadow-xl transition duration-300 card-hover border-b-4 border-orange-500">
+                    <p class="text-6xl font-extrabold text-orange-600 mb-2">9</p>
+                    <p class="mt-1 text-lg font-semibold text-gray-700">ශ්‍රේණිය</p>
+                    <p class="text-sm text-gray-500">Junior Level</p>
+                </div>
+                
+                <!-- O/L Grades (10-11) -->
+                <div onclick="showSubjectSelection(10, 'Grade 10')" class="grade-card bg-white p-6 text-center rounded-2xl shadow-lg hover:shadow-xl transition duration-300 card-hover border-b-4 border-blue-600">
+                    <p class="text-6xl font-extrabold text-blue-700 mb-2">10</p>
+                    <p class="mt-1 text-lg font-semibold text-gray-700">ශ්‍රේණිය</p>
+                    <p class="text-sm text-blue-500 font-bold">සාමාන්‍ය පෙළ</p>
+                </div>
+                <div onclick="showSubjectSelection(11, 'Grade 11')" class="grade-card bg-white p-6 text-center rounded-2xl shadow-lg hover:shadow-xl transition duration-300 card-hover border-b-4 border-blue-600">
+                    <p class="text-6xl font-extrabold text-blue-700 mb-2">11</p>
+                    <p class="mt-1 text-lg font-semibold text-gray-700">ශ්‍රේණිය</p>
+                    <p class="text-sm text-blue-500 font-bold">සාමාන්‍ය පෙළ</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Subject/Lesson Area (Dynamically Loaded) -->
+        <div id="dynamic-content" class="mt-10 p-8 bg-white rounded-2xl shadow-2xl mobile-menu-hidden border border-gray-100">
+            <!-- Content dynamically load wenawa -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12 p-8 text-center rounded-t-xl">
+        <p class="text-sm font-medium">© 2025 e-විද්‍යාලය | අධ්‍යාපනයට නව මුහුණුවරක්.</p>
+        <p class="text-xs mt-2 text-gray-400">Concept Inspired by e-thaksalawa. Designed with modern aesthetics using Tailwind CSS.</p>
+    </footer>
+
+    <!-- Message Box / Modal Simulation -->
+    <div id="message-modal" class="fixed inset-0 bg-gray-900 bg-opacity-70 hidden items-center justify-center p-4 z-[999]">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-md w-full transform transition-all duration-500 scale-100 hover:scale-[1.01]">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2" id="modal-title"></h3>
+            <p class="text-gray-600 mb-6" id="modal-body"></p>
+            <button onclick="closeModal()" class="w-full btn-primary text-white py-3 rounded-xl font-bold hover:scale-[1.01] shadow-lg">
+                හරි (OK)
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        // Data Structure for grades and lessons
+        const contentData = {
+            'Grade 6': {
+                'විද්‍යාව (Science)': ['Lesson 1: පරිසරය (Environment)', 'Lesson 2: ද්‍රව්‍ය (Materials)', 'Lesson 3: ශාක (Plants)'],
+                'ගණිතය (Maths)': ['Lesson 1: සංඛ්‍යා (Numbers)', 'Lesson 2: ජ්‍යාමිතිය (Geometry)', 'Lesson 3: මිනුම් (Measurements)'],
+                'සිංහල (Sinhala)': ['Lesson 1: කෙටි කථා (Short Stories)', 'Lesson 2: ව්‍යාකරණ (Grammar)'],
+                'ඉතිහාසය (History)': ['Lesson 1: ශ්‍රී ලංකාවේ ඉතිහාසය (History of Sri Lanka)'],
+            },
+            'Grade 7': {
+                'විද්‍යාව (Science)': ['Lesson 1: ජීවීන්ගේ විවිධත්වය (Diversity of Organisms)', 'Lesson 2: තාපය හා උෂ්ණත්වය (Heat and Temperature)', 'Lesson 3: බලය (Force)'],
+                'ගණිතය (Maths)': ['Lesson 1: භාග (Fractions)', 'Lesson 2: දශම (Decimals)'],
+                'ඉංග්‍රීසි (English)': ['Lesson 1: Tenses Review', 'Lesson 2: Reading Comprehension', 'Lesson 3: Essay Writing'],
+            },
+            'Grade 8': {
+                'විද්‍යාව (Science)': ['Lesson 1: ජීව විද්‍යාව (Biology)', 'Lesson 2: භෞතික විද්‍යාව (Physics)', 'Lesson 3: රසායන විද්‍යාව (Chemistry)'],
+                'සමාජ අධ්‍යයනය (Social Studies)': ['Lesson 1: ආර්ථික විද්‍යාව (Economics)', 'Lesson 2: දේශපාලනය (Politics)'],
+                'බුද්ධ ධර්මය (Buddhism)': ['Lesson 1: බුද්ධ චරිතය (Life of the Buddha)'],
+            },
+            'Grade 9': {
+                'විද්‍යාව (Science)': ['Lesson 1: විද්‍යුත් විද්‍යාව (Electricity)', 'Lesson 2: රසායනික විද්‍යාව (Chemistry)', 'Lesson 3: පරිසර අධ්‍යයනය (Environmental Studies)'],
+                'වාණිජ්‍යය (Commerce)': ['Lesson 1: ව්‍යාපාර හැඳින්වීම (Introduction to Business)', 'Lesson 2: ගිණුම්කරණය (Accounting Basics)'],
+                'භූගෝලය (Geography)': ['Lesson 1: ලෝකයේ දේශගුණය (World Climate)'],
+            },
+            'Grade 10': {
+                'විද්‍යාව (Science)': [
+                    'Lesson 1: රසායනික ප්‍රතික්‍රියා (Chemical Reactions)',
+                    'Lesson 2: ආලෝකය සහ දෘෂ්ටිය (Light and Vision)',
+                    'Lesson 3: පාරිසරික පද්ධති (Environmental Systems)',
+                    'Lesson 4: සන්නිවේදනය (Communication)'
+                ],
+                'ගණිතය (Maths)': [
+                    'Lesson 1: වර්ගජ සමීකරණ (Quadratic Equations)',
+                    'Lesson 2: ත්‍රිකෝණමිතිය (Trigonometry)',
+                    'Lesson 3: සමගාමී සමීකරණ (Simultaneous Equations)'
+                ],
+                'ඉංග්‍රීසි (English)': ['Lesson 1: Direct/Indirect Speech', 'Lesson 2: Passive Voice'],
+            },
+            'Grade 11': {
+                'විද්‍යාව (Science)': [
+                    'Lesson 1: විද්‍යුත් චුම්බක ප්‍රේරණය (Electromagnetic Induction)',
+                    'Lesson 2: ජාන තාක්ෂණය (Genetic Technology)',
+                    'Lesson 3: තාරකා විද්‍යාව (Astronomy Basics)',
+                    'Lesson 4: ශ්‍රී ලංකාවේ බලශක්ති (Energy in Sri Lanka)'
+                ],
+                'ගණිතය (Maths)': [
+                    'Lesson 1: අනුක්‍රම හා ශ්‍රේණි (Sequences and Series)',
+                    'Lesson 2: සම්භාවිතාව (Probability)',
+                    'Lesson 3: ක්ෂේත්‍ර ගණිතය (Area and Volume)'
+                ],
+                'ඉතිහාසය (History)': ['Lesson 1: යුරෝපීය ආගමනය (European Arrivals)', 'Lesson 2: ජාතික වීරයෝ (National Heroes)'],
+            }
+        };
+
+        const dynamicContentDiv = document.getElementById('dynamic-content');
+        const gradeSelectionArea = document.getElementById('grade-selection-area');
+        const mainTitle = document.getElementById('main-title');
+        const heroSection = document.getElementById('hero-section');
+        
+        const modal = document.getElementById('message-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        // Initial load
+        window.onload = function() {
+            showGradeSelection();
+        }
+
+        // Modal Functions
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showMessage(title, body) {
+            modalTitle.textContent = title;
+            modalBody.textContent = body;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // 1. Grade Selection View
+        function showGradeSelection(event) {
+            if (event) event.preventDefault(); 
+            
+            mainTitle.innerHTML = 'ඔබේ අධ්‍යාපන ශ්‍රේණිය තෝරන්න (Select Your Grade)';
+            
+            heroSection.classList.remove('mobile-menu-hidden');
+            gradeSelectionArea.classList.remove('mobile-menu-hidden');
+            dynamicContentDiv.classList.add('mobile-menu-hidden');
+            dynamicContentDiv.innerHTML = '';
+        }
+
+        // 2. Subject Selection View
+        function showSubjectSelection(grade, gradeName) {
+            mainTitle.innerHTML = `${gradeName} සඳහා විෂයයන් (Subjects for ${gradeName})`;
+            
+            heroSection.classList.add('mobile-menu-hidden');
+            gradeSelectionArea.classList.add('mobile-menu-hidden');
+            dynamicContentDiv.classList.remove('mobile-menu-hidden');
+            
+            const subjects = contentData[gradeName];
+            if (!subjects) {
+                dynamicContentDiv.innerHTML = `<p class="text-center text-xl text-red-500 font-semibold py-8">සමාවෙන්න, ${gradeName} සඳහා අන්තර්ගතයක් නොමැත. (Content not available for ${gradeName})</p>`;
+                return;
+            }
+
+            // Generate Subject Cards
+            let htmlContent = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">';
+            
+            for (const subject in subjects) {
+                let icon = '';
+                let borderColor = 'border-gray-500';
+                let iconColor = 'text-gray-500';
+
+                // Icon selection based on subject
+                if (subject.includes('විද්‍යාව') || subject.includes('Science')) {
+                    icon = '<svg class="w-12 h-12 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>';
+                    borderColor = 'border-green-500';
+                    iconColor = 'text-green-600';
+                } else if (subject.includes('ගණිතය') || subject.includes('Maths')) {
+                    icon = '<svg class="w-12 h-12 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M10 21h4a2 2 0 002-2V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>';
+                    borderColor = 'border-indigo-500';
+                    iconColor = 'text-indigo-600';
+                } else if (subject.includes('සිංහල') || subject.includes('ඉංග්‍රීසි')) {
+                    icon = '<svg class="w-12 h-12 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.404 10.093 5 9 5c-2.006 0-3.5 2.15-3.5 4.5S5 14 7 14h.5M12 6.253C13.168 5.404 13.907 5 15 5c2.006 0 3.5 2.15 3.5 4.5S17 14 15 14h-.5m-11 0l-2.6 6.5M21 14l2.6 6.5"></path></svg>';
+                    borderColor = 'border-red-500';
+                    iconColor = 'text-red-600';
+                } else { // Others
+                    icon = '<svg class="w-12 h-12 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 002 2h2v-3.333m0 0l-2.667 2.667 2.667 2.667m0-13.334l-2.667 2.667 2.667 2.667"></path></svg>';
+                    borderColor = 'border-yellow-600';
+                    iconColor = 'text-yellow-700';
+                }
+                
+                htmlContent += `
+                    <div onclick="showLessonTopics('${gradeName}', '${subject}')" class="bg-gray-50 p-6 rounded-2xl shadow-lg border-t-6 ${borderColor} hover:border-b-6 hover:${borderColor} cursor-pointer card-hover flex flex-col items-center text-center">
+                        <div class="${iconColor}">${icon}</div>
+                        <h3 class="text-xl font-bold text-gray-800 mt-2">${subject}</h3>
+                        <p class="text-sm text-gray-500 mt-1">${subjects[subject].length} පාඩම්</p>
+                    </div>
+                `;
+            }
+            htmlContent += '</div>';
+            
+            // Back button
+            htmlContent += `
+                <div class="mt-10 text-center">
+                    <button onclick="showGradeSelection(event)" class="bg-gray-200 text-gray-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-300 transition duration-200 shadow-md flex items-center mx-auto">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                        ආපසු ශ්‍රේණි තේරීමට
+                    </button>
+                </div>
+            `;
+
+            dynamicContentDiv.innerHTML = htmlContent;
+        }
+
+        // 3. Lesson Topics View
+        function showLessonTopics(gradeName, subjectName) {
+            mainTitle.innerHTML = `${gradeName} - ${subjectName} පාඩම් (Lessons)`;
+            
+            heroSection.classList.add('mobile-menu-hidden');
+
+            const lessons = contentData[gradeName][subjectName];
+
+            // Generate Lesson List
+            let htmlContent = '<div class="space-y-4">';
+
+            lessons.forEach((lesson, index) => {
+                htmlContent += `
+                    <div class="bg-white p-5 border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition duration-300 flex items-center justify-between hover:bg-blue-50">
+                        <span class="text-lg font-medium text-gray-700">
+                            <span class="text-blue-600 font-extrabold mr-3 text-xl">${index + 1}.</span> ${lesson}
+                        </span>
+                        <button onclick="showMessage('පාඩම විවෘත කිරීම', '${lesson} පාඩම දැන් විවෘත වනු ඇත. මෙහිදී සැබෑ අන්තර්ගතය පෙන්වනු ඇත.')" class="bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-blue-700 transition duration-200 shadow-md hover:shadow-lg">
+                            බලන්න (View)
+                        </button>
+                    </div>
+                `;
+            });
+            htmlContent += '</div>';
+
+            // Back button
+            htmlContent += `
+                <div class="mt-10 text-center">
+                    <button onclick="showSubjectSelection(0, '${gradeName}')" class="bg-gray-200 text-gray-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-300 transition duration-200 shadow-md flex items-center mx-auto">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                        ආපසු විෂය තේරීමට
+                    </button>
+                </div>
+            `;
+            
+            dynamicContentDiv.innerHTML = htmlContent;
+        }
+
+        // 4. Registration message
+        function showRegistration() {
+            showMessage(
+                'ලියාපදිංචි වන්න (Register)',
+                'සාර්ථක ලෙස ලියාපදිංචි වීමට ඔබගේ විස්තර (නම, විද්‍යුත් තැපෑල) ඇතුළත් කළ යුතුයි. මෙමගින් ඔබට පාඩම් වල ප්‍රගතිය Save කර ගැනීමේ හැකියාව ලැබේ.'
+            );
+        }
+
+        // 5. Guest Access message
+        function showGuestAccess() {
+            showMessage(
+                'ආගන්තුක පිවිසුම (Guest Access)',
+                'ආගන්තුකයෙකු ලෙස පිවිසෙන විට ඔබට සියලුම පාඩම් වලට පිවිසිය හැක. නමුත් ඔබේ ප්‍රගතිය හා දත්ත Save කර ගත නොහැක.'
+            );
+        }
+
+    </script>
+</body>
+</html>
